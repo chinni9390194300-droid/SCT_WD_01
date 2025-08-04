@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Interactive Fixed Navbar</title>
+  <style>
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    section {
+      height: 100vh;
+      padding: 100px 20px 20px;
+    }
+
+    
+    #navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background-color: rgba(0, 123, 255, 0.8);
+      color: white;
+      padding: 15px 30px;
+      transition: all 0.3s ease-in-out;
+      z-index: 1000;
+    }
+
+    #navbar.scrolled {
+      background-color: #003d80;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      justify-content: space-around;
+    }
+
+    .nav-menu li a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 8px 15px;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    .nav-menu li a:hover {
+      background-color: #ffffff33;
+      color: #ff0;
+    }
+
+ 
+    #home { background-color: #f4f4f4; }
+    #services { background-color: #e4e4ff; }
+    #about { background-color: #fff0e4; }
+    #contact { background-color: #e4ffe4; }
+
+    h2 {
+      text-align: center;
+      margin-top: 50px;
+      font-size: 2em;
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <ul class="nav-menu">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home"><h2>Home</h2></section>
+  <section id="services"><h2>Services</h2></section>
+  <section id="about"><h2>About</h2></section>
+  <section id="contact"><h2>Contact</h2></section>
+
+  <script>
+    
+    window.addEventListener("scroll", function () {
+      const navbar = document.getElementById("navbar");
+      if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+      } else {
+        navbar.classList.remove("scrolled");
+      }
+    });
+  </script>
+
+</body>
+</html>
